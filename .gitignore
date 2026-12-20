@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+data/world_bank/
+data/unodc_panel/
+data/panel/
+results/
+figures/
+data/raw/*
+!data/raw/police_dgsn.csv

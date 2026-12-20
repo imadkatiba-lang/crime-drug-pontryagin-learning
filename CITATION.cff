@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Learning feedback control from Pontryagin's principle: deep and reinforcement learning versus optimal control for a crime-drug model calibrated on 211 countries (code)"
+type: software
+license: MIT
+authors:
+  - family-names: Katiba
+    given-names: Imad
+    orcid: "https://orcid.org/0009-0005-1800-5226"
+  - family-names: Boutayeb
+    given-names: Hamza
+    orcid: "https://orcid.org/0000-0003-4775-4814"
+  - family-names: Belmajdoub
+    given-names: Hanae
+    orcid: "https://orcid.org/0000-0002-6283-6108"
+  - family-names: Minaoui
+    given-names: Khalid
+    orcid: "https://orcid.org/0000-0002-3918-8552"
+keywords:
+  - optimal control
+  - Pontryagin maximum principle
+  - deep learning
+  - reinforcement learning
+  - crime-drug model

@@ -1,0 +1,66 @@
+{
+ "project": "Feedback control of a crime-drug model learned from Pontryagin's principle, compared with open-loop optimal control, model predictive control, reinforcement learning and an explicit control law",
+ "model": {
+  "reference": "Discrete S, SD, I, P, R crime-drug model (Boutayeb et al., 2025) with alpha2 >= alpha1 and a direct reoffending flow rho*R",
+  "time_step": "month",
+  "horizon_months": 60,
+  "controls": {
+   "u": "treatment of drug users: flow u*SD from SD to S (bound 0.3)",
+   "v": "post-release reintegration: multiplies relapse delta2*R and reoffending rho*R by (1-v) (bound 0.9)",
+   "w": "prevention: multiplies recruitment alpha1*S*I and alpha2*SD*I by (1-w) (bound 0.5)"
+  },
+  "cost": "J = sum(aI*I + 0.5*(A u^2 + B v^2 + C w^2)) + aI*I_N with aI = 10, A = B = 0.5, C = 2"
+ },
+ "data": {
+  "prison": "Prison population rate per 100,000 (World Prison Brief, ICPR, via Our World in Data), completed by UNODC CTS 'Persons held, Total'",
+  "homicide": "Intentional homicide rate per 100,000 (UNODC): external validation variable, not used in the fit",
+  "drug_prisoners": "Share of prisoners held for drug offences (UNODC CTS, 'Acts involving controlled psycho-active substances')",
+  "world_bank": {
+   "SP.POP.TOTL": "total population",
+   "NY.GDP.PCAP.PP.KD": "GDP per capita, PPP (constant 2021 international $)",
+   "SL.UEM.TOTL.ZS": "unemployment (% of labour force)",
+   "SL.UEM.1524.ZS": "youth unemployment, ages 15-24",
+   "SP.URB.TOTL.IN.ZS": "urban population (%)",
+   "SI.POV.GINI": "Gini index",
+   "SP.POP.1564.TO.ZS": "population ages 15-64 (%)",
+   "VC.IHR.PSRC.P5": "intentional homicides per 100,000 (World Bank, UNODC source)"
+  },
+  "years": [2000, 2024],
+  "min_points_per_country": 6
+ },
+ "calibration": {
+  "observation": "P(t) = prison rate; mean SD close to the national (or global) past-year drug use prevalence; four-year reoffending close to 0.35 (wide prior)",
+  "sd_target": 0.056,
+  "sd_tolerance": 0.03,
+  "recid4_target": 0.35,
+  "recid4_tolerance": 0.12,
+  "log_prison_sd": 0.08,
+  "prior_log_sd": 1.0,
+  "n_starts": 8,
+  "n_processes": 14
+ },
+ "validation": {
+  "scheme": "leave-one-region-out: the policy never sees the countries of the evaluated region",
+  "regions": ["Africa", "Asia", "Europe", "North America", "South America", "Oceania"]
+ },
+ "training": {
+  "gpu": true,
+  "seeds": [0, 1, 2],
+  "dl_epochs": 3000,
+  "dl_batch": 512,
+  "dl_lr": 0.003,
+  "parameter_noise": 0.1,
+  "ppo_steps": 600000,
+  "ppo_seeds": [0],
+  "extraction_thresholds": [0.3, 0.1]
+ },
+ "evaluation": {
+  "state_noise": 0.03,
+  "draws_per_country": 3,
+  "bootstrap": 2000
+ },
+ "figures": {
+  "dpi": 1200,
+  "formats": ["png", "pdf"]
+ }
+}
